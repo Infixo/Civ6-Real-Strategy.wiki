@@ -18,6 +18,11 @@ _Parameters_
 _Additional info_
 There is no support for Terrain. So, hills and mountains are ignored and hills influence settling only via production yield.
 
+_Existing generic AI Lists_
+- StandardSettlePlot - TRAIT_LEADER_MAJOR_CIV
+- ExpansionSettlementPreferences - strategy rapid expansion
+- NavalSettlementPreferences - strategy naval
+
 ### SettlementPreferences
 Controls the dynamics of the settlement process in relation to the scoring done by PlotEvaluations. There are 6 values SETTLEMENT_*
 I am not certain how they work. Most likely, to settle a city, the scoring needs to have a minimum value MIN_VALUE_NEEDED. This is increased when a city is settled by CITY_MINIMUM_VALUE. Then this value decays over time, by DECAY_AMOUNT for every DECAY_TURNS.
