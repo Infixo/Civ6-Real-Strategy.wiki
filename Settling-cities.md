@@ -26,6 +26,13 @@ _Existing generic AI Lists_
 - ExpansionSettlementPreferences - strategy rapid expansion
 - NavalSettlementPreferences - strategy naval
 
+_Cultural Pressure_ - test @ 27.01
+* Favored=0, Value<0 => adds to scoring (pressure * Value), e.g. Value = -3, Pressure = -2 -> it adds 6. - dangerous, goes into bad territories
+* Favored=0, Value>0 => adds to scoring (20 * Value) - neutral, no value added
+* Favored=1, Value<0 => pressure is ignored (nothing added) - dangerous, goes into bad territories
+* Favored=1, Value>0 => pressure is ignored (nothing added) - dangerous, goes into bad territories
+tl;dr - the Favored param is still ignored :(
+
 ### SettlementPreferences
 Controls the dynamics of the settlement process in relation to the scoring done by PlotEvaluations. There are 6 values SETTLEMENT_*
 I am not certain how they work. Most likely, to settle a city, the scoring needs to have a minimum value MIN_VALUE_NEEDED. This is increased when a city is settled by CITY_MINIMUM_VALUE. Then this value decays over time, by DECAY_AMOUNT for every DECAY_TURNS.
