@@ -13,8 +13,8 @@ _Parameters (field Item)_
 - Specific Resource - adds Value for each copy of the specific resource within Rings 1-3. No cheating, only revealed are counted.
 - Specific Feature - adds Value for each tile of the specified Feature within Rings 1-3.
 - Nearest Friendly City - key parameter that controls how far away from our city a new one is settled. It adds Value * Distance to the score. Notice however that Value is negative (-10 by default), so it means that 1 tile is worth 10 points. Since there has to be at least 3 tiles, so by default the score gets a -30 hit. This explains (mostly) why most of the AI cities are 4 tiles away from each other.
-- Cultural Pressure - parameter added in Rise & Fall. _See below for details_. Favored=1 doesn't work. Thus only Favored=0 gives an effect and it adds Value * (20+Pressure). This partially explains why sometimes AI settles cities in the pressure zone - because even with pressure -10, it still adds Value * 10 to the score. If the 2nd parameter would work, AI would never settle a city in a pressure higher than -10 (-60 hit), even -5 would be very unlikely (unless a crazy good spot).
-- Nearest Enemy City - this parameter is not used, however it is defined in PlotEvalConditions table; it doesn't affect settle score - is detected as 0 (LOC_PLACEHOLDER_BAD appears in tooltips).
+- Cultural Pressure - parameter added in Rise & Fall. _See below for details_. Favored=1 :no_entry: doesn't work. Thus only Favored=0 gives an effect and it adds Value * (20+Pressure). This partially explains why sometimes AI settles cities in the pressure zone - because even with pressure -10, it still adds Value * 10 to the score. If the 2nd parameter would work, AI would never settle a city in a pressure higher than -10 (-60 hit), even -5 would be very unlikely (unless a crazy good spot).
+- Nearest Enemy City - this parameter is :warning: not used, however it is defined in PlotEvalConditions table; it doesn't affect settle score - is detected as 0 (LOC_PLACEHOLDER_BAD appears in tooltips).
 
 _Additional info_
 - The scoring is re-calculated at the beginning of the turn and only counts visible (revealed) tiles; when a new tile is revealed during a turn - it does NOT change the scoring.
@@ -27,11 +27,12 @@ _Existing generic AI Lists_
 - NavalSettlementPreferences - strategy naval
 
 _Cultural Pressure_ - test @ 27.01
-* Favored=0, Value<0 => adds to scoring (pressure * Value), e.g. Value = -3, Pressure = -2 -> it adds 6. - dangerous, goes into bad territories
-* Favored=0, Value>0 => adds to scoring (20 * Value) - neutral, no value added
-* Favored=1, Value<0 => pressure is ignored (nothing added) - dangerous, goes into bad territories
-* Favored=1, Value>0 => pressure is ignored (nothing added) - dangerous, goes into bad territories
-tl;dr - the Favored param is still ignored :(
+* Favored=0, Value<0 => adds to scoring (pressure * Value), e.g. Value = -3, Pressure = -2 -> it adds 6. :no_entry:  dangerous, goes into bad territories
+* Favored=0, Value>0 => adds to scoring (20 * Value) :warning: neutral, no value added
+* Favored=1, Value<0 => pressure is ignored (nothing added) :no_entry:  dangerous, goes into bad territories
+* Favored=1, Value>0 => pressure is ignored (nothing added) :no_entry:  dangerous, goes into bad territories
+
+tl;dr :exclamation: don't use; the Favored param is still ignored :(
 
 ### SettlementPreferences
 Controls the dynamics of the settlement process in relation to the scoring done by PlotEvaluations. There are 6 values SETTLEMENT_*
