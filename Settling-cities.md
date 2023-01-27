@@ -16,7 +16,8 @@ _Parameters_
 - Cultural Pressure - parameter added in Rise & Fall. I think it was supposed to work in a way that Favored=0 adds your pressure (closer to your cities) and Favored=1 subtracts pressure from others (so, away from others). Well, imho Favored=1 doesn't work (Favored is ignored in the entire system). Thus only Favored=0 gives an effect and it adds Value * (20+Pressure). This partially explains why sometimes AI settles cities in the pressure zone - because even with pressure -10, it still adds Value * 10 to the score. If the 2nd parameter would work, AI would never settle a city in a pressure higher than -10 (-60 hit), even -5 would be very unlikely (unless a crazy good spot).
 
 _Additional info_
-There is no support for Terrain. So, hills and mountains are ignored and hills influence settling only via production yield.
+- The scoring is re-calculated at the begining of the turn and only counts visible (revealed) tiles; when a new tile is revealed during a turn - it does NOT change the scoring.
+- There is no support for Terrain. So, hills and mountains are ignored and hills influence settling only via production yield.
 
 _Existing generic AI Lists_
 - StandardSettlePlot - TRAIT_LEADER_MAJOR_CIV
