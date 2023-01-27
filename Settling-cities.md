@@ -17,7 +17,8 @@ _Parameters (field Item)_
 - Nearest Enemy City - this parameter is not used, however it is defined in PlotEvalConditions table; [IDEA] maybe it can be used instead of Cultural Pressure?
 
 _Additional info_
-- The scoring is re-calculated at the begining of the turn and only counts visible (revealed) tiles; when a new tile is revealed during a turn - it does NOT change the scoring.
+- The scoring is re-calculated at the beginning of the turn and only counts visible (revealed) tiles; when a new tile is revealed during a turn - it does NOT change the scoring.
+- The Value parameter is **additive**, from all active ai lists.
 - There is no support for Terrain. So, hills and mountains are ignored and hills influence settling only via production yield.
 
 _Existing generic AI Lists_
