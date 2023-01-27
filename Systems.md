@@ -1,3 +1,4 @@
+### AI Systems
 There are currently 27 systems in use that control the AI and game behavior. They are used by creating AiLists that contain Items stored in AiFavoredItems table. In general, one can say which Item is favored or not, and through the Value also by how much. Value is usually a percentage. This information is then used by e.g. scoring systems to evaluate various options and choose the best one.
 Not all columns in the table are used by each system - it all depends on the system.
 
