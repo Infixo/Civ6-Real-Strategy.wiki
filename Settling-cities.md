@@ -28,12 +28,12 @@ _Existing generic AI Lists_
 
 _Cultural Pressure_ - test @ 27.01
 * Favored=0, Value<0 => adds to scoring (pressure * Value), e.g. Value = -3, Pressure = -2 -> it adds 6. :no_entry:  dangerous, goes into bad territories
-* Favored=0, Value>0 => adds to scoring (20 * Value) :warning: neutral, no value added
+* Favored=0, Value>0 => adds to scoring (Value * 20) if there is no pressure, or (Value * pressure) if there is a **negative** pressure; this is the only option that can be used to restrict settling in bad areas
 * Favored=1, Value<0 => pressure is ignored (nothing added) :no_entry:  dangerous, goes into bad territories
 * Favored=1, Value>0 => pressure is ignored (nothing added) :no_entry:  dangerous, goes into bad territories
-* If there are two entries with different Favored (just as in a vanilla game) then this param is ignored, as if Favored=1.
+* If there are two entries with different Favored (just as in a vanilla game) then this param is ignored, as if Favored=1. probably it is enough just to remove the entry with Fav=1 to fix settling.
 
-tl;dr :exclamation: don't use; the Favored param is still ignored :(
+tl;dr the Favored param is still ignored :( :exclamation: use only combination Favored=0 and Value>0.
 
 ### SettlementPreferences
 Controls the dynamics of the settlement process in relation to the scoring done by PlotEvaluations. There are 6 values SETTLEMENT_*
