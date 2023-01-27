@@ -13,7 +13,7 @@ _Parameters (field Item)_
 - Specific Resource - adds Value for each copy of the specific resource within Rings 1-3. No cheating, only revealed are counted.
 - Specific Feature - adds Value for each tile of the specified Feature within Rings 1-3.
 - Nearest Friendly City - key parameter that controls how far away from our city a new one is settled. It adds Value * Distance to the score. Notice however that Value is negative (-10 by default), so it means that 1 tile is worth 10 points. Since there has to be at least 3 tiles, so by default the score gets a -30 hit. This explains (mostly) why most of the AI cities are 4 tiles away from each other.
-- Cultural Pressure - parameter added in Rise & Fall. _See below for details_. Favored=1 :no_entry: doesn't work. Thus only Favored=0 gives an effect and it adds Value * (20+Pressure). This partially explains why sometimes AI settles cities in the pressure zone - because even with pressure -10, it still adds Value * 10 to the score. If the 2nd parameter would work, AI would never settle a city in a pressure higher than -10 (-60 hit), even -5 would be very unlikely (unless a crazy good spot).
+- Cultural Pressure - parameter added in Rise & Fall. _See below for details_. Favored=1 :no_entry: doesn't work.
 - Nearest Enemy City - this parameter is :warning: not used, however it is defined in PlotEvalConditions table; it doesn't affect settle score - is detected as 0 (LOC_PLACEHOLDER_BAD appears in tooltips).
 
 _Additional info_
@@ -28,7 +28,7 @@ _Existing generic AI Lists_
 
 _Cultural Pressure_ - test @ 27.01
 * Favored=0, Value<0 => adds to scoring (pressure * Value), e.g. Value = -3, Pressure = -2 -> it adds 6. :no_entry:  dangerous, goes into bad territories
-* Favored=0, Value>0 => adds to scoring (Value * 20) if there is no pressure, or (Value * pressure) if there is a **negative** pressure; this is the only option that can be used to restrict settling in bad areas
+* Favored=0, Value>0 => adds to scoring (Value * 20) if there is no pressure, or (Value * pressure) if there is a **negative** pressure; :ok: this is the only option that can be used to restrict settling in bad areas
 * Favored=1, Value<0 => pressure is ignored (nothing added) :no_entry:  dangerous, goes into bad territories
 * Favored=1, Value>0 => pressure is ignored (nothing added) :no_entry:  dangerous, goes into bad territories
 * If there are two entries with different Favored (just as in a vanilla game) then this param is ignored, as if Favored=1. probably it is enough just to remove the entry with Fav=1 to fix settling.
