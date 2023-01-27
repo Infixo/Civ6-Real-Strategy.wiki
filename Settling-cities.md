@@ -31,6 +31,7 @@ _Cultural Pressure_ - test @ 27.01
 * Favored=0, Value>0 => adds to scoring (20 * Value) :warning: neutral, no value added
 * Favored=1, Value<0 => pressure is ignored (nothing added) :no_entry:  dangerous, goes into bad territories
 * Favored=1, Value>0 => pressure is ignored (nothing added) :no_entry:  dangerous, goes into bad territories
+* If there are two entries with different Favored (just as in a vanilla game) then this param is ignored, as if Favored=1.
 
 tl;dr :exclamation: don't use; the Favored param is still ignored :(
 
