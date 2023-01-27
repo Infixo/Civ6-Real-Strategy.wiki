@@ -20,9 +20,10 @@ These Pseudos affect the valuation of Civics and Technologies
 However, each is applied to a separate tree respectively, and since the trees are separate they don't clash
 Tweaking these probably would result in a bit different order of selecting civics and techs, but without the details of the algorithm it is hard to predict results.
 I determined only that:
-a) Each civic and tech has a residual valuation that can be seen when setting those Pseudos to 0.
-b) The pseudo default value is multiplied by a factor of 30..100 and added to the valuation; this factor is different for each civic / tech, and that is why it could affect the order.
-c) The bias value (from AiFavoredItems) affects this factor even further, so formula is: factor * def_value * ( 1 + bias_percentage )
+1. Each civic and tech has a residual valuation that can be seen when setting those Pseudos to 0.
+1. The pseudo default value is multiplied by a factor of 30..100 and added to the valuation; this factor is different for each civic / tech, and that is why it could affect the order.
+1. The bias value (from AiFavoredItems) affects this factor even further, so formula is: factor * def_value * ( 1 + bias_percentage )
+
 
 * PSEUDOYIELD_GPP_* valuation of Great People and means to get them. Affects District valuation for sure. Does not affect policies (BUG). Edit. I found out by accident that GP policies are affected by YIELD_GOLD (BUG).
 * PSEUDOYIELD_UNIT_* units valuation. Unit's pseudoyield is defined in Units table. There is a default PSEUDOYIELD_UNIT_COMBAT which is for all combat units that don't have a PseudoYield in the Units table.
