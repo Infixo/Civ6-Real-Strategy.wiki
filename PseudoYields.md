@@ -40,7 +40,8 @@ c) The bias value (from AiFavoredItems) affects this factor even further, so for
 * PSEUDOYIELD_HAPPINESS - amenities.
 * PSEUDOYIELD_GOLDENAGE_POINT - as commented by devs: Note: Dark Age point is the value of avoiding getting that point. We assume no AI's will be deliberately seeking a dark age
 * PSEUDOYIELD_GOVERNOR - governors, but details unknown. Since this applies to all of them and we get them by going through Civics, it is really unclear what this could influence. Could be GovernorType, but there is no usage at all.
-* Added in GS:
+
+_Added in GS_
 * PSEUDOYIELD_DIPLOMATIC_FAVOR - diplo favor valuation,
 * PSEUDOYIELD_DIPLOMATIC_GRIEVANCE - grievence valuation, it has a negative value so it actually decreases chances of a diplo action,
 * PSEUDOYIELD_RELIGIOUS_CONVERT_EMPIRE - from devs: Religious Convert is a value intended to help AI pursuing a religious victory to choose targets in other empires. It is used only in ReligiousVictoryPseudoYields.
