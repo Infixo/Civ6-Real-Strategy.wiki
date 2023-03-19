@@ -4,7 +4,7 @@ Important. This system ignores Favored flag. I changed that flag for different p
 
 _Parameters (field Item)_
 - Foreign Continent - adds Value to the scoring if the plot is on the foreign continent; Favored is ignored except for the 1st settler; for 1st settler it only adds when Favored=1 and for 1st settler the plot is always "foreign".
-- Coastal - adds Value to the scoring if the plot is on the coast.
+- Coastal - adds Value to the scoring if the plot is on the coast; if a tile is both coastal and fresh water then probably coastal is ignored (?)
 - Fresh Water – adds Value when plot has a fresh water (river or lake).
 - Inner Ring Yield - adds Value * yield for a specified YieldType; Inner Ring is 6 tiles around the spot, the central plot is NOT counted.
 - Total Yield - adds Value * yield for a specified YieldType counting Rings 1-3; please note that it overlaps with Inner Ring!
