@@ -18,7 +18,7 @@ _Yet to be tested: how walls affect it e.g. is it just more strength (each level
 
 The PseudoYield value is modified by AiFavoredItems before applying. Standard formula:
 
-`pseudo_value = pseudo_default * (1 + math.max(sum_of_favored+items, -100)/100)`
+`pseudo_value = pseudo_default * (1 + math.max(sum_of_active_favored_items, -100)/100)`
 
 ### Default values
 
