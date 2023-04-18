@@ -2,6 +2,10 @@
 This system contains many various parameters. Important info on usage. In all the parameters I have tested, Value in AiFavoredItems was a percentage (increase or decrease). In some cases it was capped at the bottom to -95, but in some not, allowing to zero the value by using -100.
 
 PSEUDOYIELD_CITY_* - City Valuation. Used in evaluation the operations.
+[Details are here](https://github.com/Infixo/Civ6-Real-Strategy/wiki/City-valuation)
+
+_The below text is for archiving purposes._
+
 I determined that:
 - Bias value is always a percentage and it is bottom-capped at -95%.
 - BASE and ORIGINAL_CAPITAL - just plainly add the value modified by bias_percentage
