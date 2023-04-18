@@ -10,8 +10,9 @@ _Observation: rule of thumb is residual_value ~= population * 100-150. Big citie
 * **capital_value**: If the city is the original capital, then the value of PSEUDOYIELD_CITY_ORIGINAL_CAPITAL is added. This also applies to minors. Each minor is a capital.
 * **population_value**= math.floor(population/5) * PSEUDOYIELD_CITY_POPULATION, i.e. every 5 citizens is worth PSEUDOYIELD_CITY_POPULATION.
 * **defending_units_value**: The game calculates the strength of units around a city (sum_strength). All units up to 3 tiles away are considered, including a garrison. Attack strength is summed i.e. for ranged units it is ranged strength, not combat strength. Then `defending_units = PSEUDOYIELD_CITY_DEFENDING_UNITS * (1 + sum_strength/28)`.
-* **defenses_value**= `(city_strength + 37) * PSEUDOYIELD_CITY_DEFENSES / 28`. The game subtracts the value correlated to the strength of the city itself.
-Yet to be tested: how walls affect it e.g. is it just more strength (each level adds +2) or some other formula, how encampments affect it e.g. are they considered at all
+* **defenses_value**= `(city_strength + 37) * PSEUDOYIELD_CITY_DEFENSES / 28`. The game subtracts the value correlated to the strength of the city itself. This applies only when city_strength > 25, if city_strength is less than that, a standard factor is applied which is not affected by pseudo value at all.
+
+_Yet to be tested: how walls affect it e.g. is it just more strength (each level adds +2) or some other formula, how encampments affect it e.g. are they considered at all_
 
 ### AiFavoredItems
 
