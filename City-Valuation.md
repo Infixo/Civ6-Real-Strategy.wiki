@@ -1,0 +1,32 @@
+### Formula
+
+`city_value = residual_value + base_vale + capital_value + population_value - defending_units_value - defenses_value`
+
+* **residual_value**: This value is calculated by the engine and is not logged anywhere; the formula is unknown; it is the value of the city itself, its land, improvements, districts, etc. It is correlated with the city development. The easiest way to find out this value is to run the valuation with all PseudoYields set to 0 (ex. CITY_DEFENSES- it must be 1, 0 crashes the game). The actual residual_value is off slightly (due to defenses counted with 1, but it is negligible).
+
+_Observation: rule of thumb is residual_value ~= population * 100-150. Big cities (20+ pop) have value of 2000+ late game._
+
+* **base_value**: Value of PSEUDOYIELD_CITY_BASE. This can be negative, 0 or positive.
+* **capital_value**: If the city is the original capital, then the value of PSEUDOYIELD_CITY_ORIGINAL_CAPITAL is added. This also applies to minors. Each minor is a capital.
+* **population_value**= math.floor(population/5) * PSEUDOYIELD_CITY_POPULATION, i.e. every 5 citizens is worth PSEUDOYIELD_CITY_POPULATION.
+* **defending_units_value**: The game calculates the strength of units around a city (sum_strength). All units up to 3 tiles away are considered, including a garrison. Attack strength is summed i.e. for ranged units it is ranged strength, not combat strength. Then `defending_units = PSEUDOYIELD_CITY_DEFENDING_UNITS * (1 + sum_strength/28)`.
+* **defenses_value**= `(city_strength + 37) * PSEUDOYIELD_CITY_DEFENSES / 28`. The game subtracts the value correlated to the strength of the city itself.
+Yet to be tested: how walls affect it e.g. is it just more strength (each level adds +2) or some other formula, how encampments affect it e.g. are they considered at all
+
+### AiFavoredItems
+
+The PseudoYield value is modified by AiFavoredItems before applying. Standard formula:
+
+`pseudo_value = pseudo_default * (1 + math.max(sum_of_favored+items, -100)/100)`
+
+### Default values
+
+* PseudoYieldType="PSEUDOYIELD_CITY_BASE" DefaultValue="450"
+* PseudoYieldType="PSEUDOYIELD_CITY_ORIGINAL_CAPITAL" DefaultValue="200"
+* PseudoYieldType="PSEUDOYIELD_CITY_POPULATION" DefaultValue="50"
+* PseudoYieldType="PSEUDOYIELD_CITY_DEFENDING_UNITS" DefaultValue="80"
+* PseudoYieldType="PSEUDOYIELD_CITY_DEFENSES" DefaultValue="200"
+
+### Log
+
+AI_Operation_Eval.csv, Operation Name = "CITY VALUES"
