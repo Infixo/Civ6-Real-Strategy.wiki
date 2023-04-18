@@ -1,1 +1,1 @@
-(C) 2018-2023 by Infixo
+Created 2018-2023 by Infixo.
