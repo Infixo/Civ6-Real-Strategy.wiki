@@ -22,11 +22,19 @@ The PseudoYield value is modified by AiFavoredItems before applying. Standard fo
 
 ### Default values
 
+**Vanilla game**
 * PseudoYieldType="PSEUDOYIELD_CITY_BASE" DefaultValue="450"
+* PseudoYieldType="PSEUDOYIELD_CITY_DEFENSES" DefaultValue="200"
+* PseudoYieldType="PSEUDOYIELD_CITY_DEFENDING_UNITS" DefaultValue="80"
 * PseudoYieldType="PSEUDOYIELD_CITY_ORIGINAL_CAPITAL" DefaultValue="200"
 * PseudoYieldType="PSEUDOYIELD_CITY_POPULATION" DefaultValue="50"
-* PseudoYieldType="PSEUDOYIELD_CITY_DEFENDING_UNITS" DefaultValue="80"
-* PseudoYieldType="PSEUDOYIELD_CITY_DEFENSES" DefaultValue="200"
+
+**Real Strategy up to v2.2**
+* PSEUDOYIELD_CITY_BASE	450
+* PSEUDOYIELD_CITY_DEFENSES	275
+* PSEUDOYIELD_CITY_DEFENDING_UNITS	50
+* PSEUDOYIELD_CITY_ORIGINAL_CAPITAL	200
+* PSEUDOYIELD_CITY_POPULATION	75
 
 ### Log
 
