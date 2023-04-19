@@ -30,12 +30,31 @@ The PseudoYield value is modified by AiFavoredItems before applying. Standard fo
 * PseudoYieldType="PSEUDOYIELD_CITY_POPULATION" DefaultValue="50"
 
 **Real Strategy up to v2.2**
-* PSEUDOYIELD_CITY_BASE	450
-* PSEUDOYIELD_CITY_DEFENSES	275
-* PSEUDOYIELD_CITY_DEFENDING_UNITS	50
-* PSEUDOYIELD_CITY_ORIGINAL_CAPITAL	200
-* PSEUDOYIELD_CITY_POPULATION	75
+
+* `CITY_BASE 450`
+* `CITY_DEFENSES 275`
+* `CITY_DEFENDING_UNITS 50`
+* `CITY_ORIGINAL_CAPITAL 200`
+* `CITY_POPULATION 75`
+
+**Real Strategy v2.3 and further**
+
+* `CITY_BASE 750`
+* `CITY_DEFENSES 40`
+* `CITY_DEFENDING_UNITS 100`
+* `CITY_ORIGINAL_CAPITAL -200`
+* `CITY_POPULATION 0` _(not used)_
 
 ### Log
 
 AI_Operation_Eval.csv, Operation Name = "CITY VALUES"
+
+### Comment about PSEUDOYIELD_CITY_* from AI+
+
+These values appear to determine not just how to value cities to attack, but also how likely it is we attack any.
+Based on testing:
+- PSEUDOYIELD_CITY_BASE  if positive makes it more likely we'll attack
+- PSEUDOYIELD_CITY_DEFENSES   if positive makes it LESS likely we'll attack (times city defence? maybe walls?)
+- PSEUDOYIELD_CITY_DEFENDING_UNITS   if positive makes it LESS likely we'll attack (times unit count?)
+- PSEUDOYIELD_CITY_ORIGINAL_CAPITAL   if positive, increases desire to attack capitals
+- PSEUDOYIELD_CITY_POPULATION   if positive, probably increases desire (too lazy to check)
