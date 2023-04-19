@@ -2,7 +2,7 @@
 
 `city_value = residual_value + base_vale + capital_value + population_value - defending_units_value - defenses_value`
 
-* **residual_value**: This value is calculated by the engine and is not logged anywhere; the formula is unknown; it is the value of the city itself, its land, improvements, districts, etc. It is correlated with the city development. The easiest way to find out this value is to run the valuation with all PseudoYields set to 0 (ex. CITY_DEFENSES- it must be 1, 0 crashes the game). The actual residual_value is off slightly (due to defenses counted with 1, but it is negligible).
+* **residual_value**: This value is calculated by the engine and is not logged anywhere; the formula is unknown; it is the value of the city itself, its land, improvements, districts, etc. It is correlated with the city development. The easiest way to find out this value is to run the valuation with all PseudoYields set to 0 (ex. CITY_DEFENSES- it must be 1, 0 crashes the game). The actual residual_value is off slightly (due to defenses counted with 1, but it is negligible). The residual values is different for various AIs, so it must be based on yields' and pseudoyields' values that a given AI is using at the moment.
 
 _Observation: rule of thumb is residual_value ~= population * 100-150. Big cities (20+ pop) have value of 2000+ late game._
 
